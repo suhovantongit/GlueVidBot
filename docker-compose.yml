@@ -1,0 +1,15 @@
+services:
+  bot:
+    build: .
+    image: gluevidbot
+    container_name: gluevidbot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /tmp/gluevidbot:/tmp
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
